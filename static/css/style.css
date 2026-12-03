@@ -1,0 +1,248 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #101010;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #1b1b1b;
+    border: 1px solid #333;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    text-align: center;
+    color: #ff3535;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.description {
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.upload-box {
+    border: 2px dashed #555;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    transition: 0.3s;
+    background: #222;
+}
+
+.upload-box.dragover {
+    border-color: #ff3535;
+    background: #302020;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.upload-box p {
+    color: #bbb;
+    margin-bottom: 20px;
+}
+
+.choose-btn {
+    display: inline-block;
+    background: #ff3535;
+    padding: 13px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.choose-btn:hover {
+    background: #d90000;
+}
+
+#id_images {
+    display: none;
+}
+
+.file-list {
+    margin-top: 20px;
+    color: #ddd;
+    font-size: 13px;
+    line-height: 2.2;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.convert-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(115deg, #ff2525, #a90000);
+    color: white;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.convert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.2);
+}
+
+.convert-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.success-message {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 12px;
+    color: #151515;
+    background: linear-gradient(
+        115deg,
+        #20c878,
+        #b7e7a0,
+        #d6ad45
+    );
+    text-align: center;
+    animation: successShow 0.6s ease;
+    line-height: 2;
+}
+
+.success-message strong {
+    font-size: 17px;
+}
+
+.error-message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #481b1b;
+    border: 1px solid #a83232;
+    color: #ffbaba;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.formats {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@keyframes successShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
+
+/* Conversion Formats - Premium Design */
+
+.conversion-info {
+    width: 100%;
+    text-align: center;
+    margin: 30px auto;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #252525, #191919);
+    border: 1px solid #444;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.conversion-info p {
+    color: #aaa;
+    font-size: 15px;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+.format-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.format-item span {
+    background: #333;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.conversion-arrow {
+    font-size: 38px;
+    font-weight: bold;
+    color: #ff4545;
+    margin: 15px auto;
+}
+
+.format-output {
+    display: inline-block;
+    min-width: 130px;
+    padding: 14px 35px;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #20c878, #d6ad45);
+    color: #111;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px rgba(32, 200, 120, 0.15);
+}

@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DevRezaRamzi | تبدیل تصاویر</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="logo">DevRezaRamzi</div>
+
+      <h1>تبدیل فرمت تصاویر</h1>
+
+      <div class="conversion-info">
+        <div class="format-item">
+          <span>WEBP</span>
+          <span class="comma">،</span>
+          <span>PNG</span>
+          <span class="comma">،</span>
+          <span>JFIF</span>
+        </div>
+
+        <div class="conversion-arrow">↓</div>
+
+        <div class="format-output">JPG</div>
+
+        <p>تبدیل سریع تصاویر WEBP، PNG و JFIF به فرمت JPG</p>
+      </div>
+
+      <p class="description">
+        تصاویر خود را انتخاب کن و در چند ثانیه تبدیل کن.
+      </p>
+
+      <form method="POST" enctype="multipart/form-data" id="converterForm">
+        {% csrf_token %}
+
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-icon">📁</div>
+
+          <p>تصاویر را اینجا رها کن یا انتخاب کن</p>
+
+          <label for="id_images" class="choose-btn">
+            انتخاب تصاویر
+          </label>
+
+          {{ form.images }}
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <button type="submit" class="convert-btn" id="convertBtn">
+          تبدیل تصاویر به JPG
+        </button>
+      </form>
+
+      <div class="success-message" id="successMessage">
+        <strong>✓ عملیات با موفقیت انجام شد!</strong>
+        <p>فایل ZIP آماده دانلود است.</p>
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <div class="formats">
+        Input: WEBP | PNG | JFIF
+        <br />
+        Output: JPG
+        <br />
+        Powered by DevRezaRamzi
+      </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}" defer></script>
+  </body>
+</html>
